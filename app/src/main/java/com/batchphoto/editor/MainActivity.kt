@@ -129,7 +129,7 @@ object ImageProcessor {
         } ?: return null
 
         val orientation = try {
-            context.contentResolver.openInputStream()?.use { stream ->
+            context.contentResolver.openInputStream(uri)?.use { stream ->
                 ExifInterface(stream).getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL)
             } ?: ExifInterface.ORIENTATION_NORMAL
         } catch (_: Exception) {
@@ -214,7 +214,7 @@ object ImageProcessor {
     }
 
     fun processFullPhoto(context: Context, item: PhotoItem, settings: BatchSettings): Bitmap? {
-        val original = loadOrientedBitmap(context, item., null) ?: return null
+        val original = loadOrientedBitmap(context, item.uri, null) ?: return null
         val crop = item.cropRect
         val left = (crop.left.coerceIn(0f, 0.99f) * original.width).roundToInt()
         val top = (crop.top.coerceIn(0f, 0.99f) * original.height).roundToInt()
@@ -265,7 +265,7 @@ object ImageProcessor {
         return try {
             when (settings.saveMode) {
                 SaveMode.REPLACE_ORIGINAL -> {
-                    context.contentResolver.openOutputStream(item., "wt")?.use { out ->
+                   context.contentResolver.openOutputStream(item.uri, "wt")?.use { out ->
                         bitmap.compress(format, quality, out)
                     } != null
                 }
