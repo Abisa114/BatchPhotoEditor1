@@ -626,7 +626,7 @@ fun BatchEditorScreen() {
 private fun ColorSlider(
     label: String,
     value: Float,
-    valueRange: FloatRange,
+    valueRange: ClosedFloatingPointRange<Float>,
     displayText: String,
     onValueChange: (Float) -> Unit
 ) {
